@@ -250,7 +250,7 @@
       "accroche": "Les histoires dont la presse francophone parle le plus",
       "site": "https://news.zimb.app",
       "index": "https://news.zimb.app/api/v1/index.json",
-      "catalogue": "https://rtygalgkixjttiezdcym.supabase.co/rest/v1/rpc/api_v1_catalogue?lim=50&apikey=sb_publishable_BvcBt8lwp1wM5sD5_zn2rQ_R7ngt8-p",
+      "catalogue": "https://tsjehdeifdpdzyzzdhup.supabase.co/rest/v1/rpc/api_v1_catalogue?lim=50&apikey=sb_publishable_lR_bdtuSZOh6CF4LcfeHZA_XoVrwa0L",
       "types": [
         "histoire"
       ],
@@ -287,9 +287,9 @@
       ],
       "synchronisation": {
         "mode": "curseur",
-        "changements": "https://rtygalgkixjttiezdcym.supabase.co/rest/v1/rpc/api_v1_changements?lim=100&apikey=sb_publishable_BvcBt8lwp1wM5sD5_zn2rQ_R7ngt8-p"
+        "changements": "https://tsjehdeifdpdzyzzdhup.supabase.co/rest/v1/rpc/api_v1_changements?lim=100&apikey=sb_publishable_lR_bdtuSZOh6CF4LcfeHZA_XoVrwa0L"
       },
-      "nouveautes": "https://rtygalgkixjttiezdcym.supabase.co/rest/v1/rpc/api_v1_changements?lim=100&apikey=sb_publishable_BvcBt8lwp1wM5sD5_zn2rQ_R7ngt8-p",
+      "nouveautes": "https://tsjehdeifdpdzyzzdhup.supabase.co/rest/v1/rpc/api_v1_changements?lim=100&apikey=sb_publishable_lR_bdtuSZOh6CF4LcfeHZA_XoVrwa0L",
       "attribution": {
         "texte": "Titres et liens des articles : leurs journaux ; résumés écrits par zimb.",
         "obligatoire": false
