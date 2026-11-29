@@ -81,7 +81,9 @@
         "manifeste": "https://tv.zimb.app/api/v1/manifeste.json"
       },
       "nouveautes": "https://tv.zimb.app/api/v1/nouveautes.json",
-      "departs": "https://tv.zimb.app/api/v1/departs.json"
+      "departs": "https://tv.zimb.app/api/v1/departs.json",
+      "fiche": "https://tv.zimb.app/f/<slug>/",
+      "element": "https://tv.zimb.app/api/v1/elements/<slug>.json"
     },
     {
       "id": "play",
@@ -220,7 +222,9 @@
         "mode": "manifeste",
         "manifeste": "https://cine.zimb.app/api/v1/manifeste.json"
       },
-      "nouveautes": "https://cine.zimb.app/api/v1/nouveautes.json"
+      "nouveautes": "https://cine.zimb.app/api/v1/nouveautes.json",
+      "fiche": "https://cine.zimb.app/f/<slug>/",
+      "element": "https://cine.zimb.app/api/v1/elements/<slug>.json"
     },
     {
       "id": "news",
