@@ -165,7 +165,9 @@
         "mode": "manifeste",
         "manifeste": "https://play.zimb.app/api/v1/manifeste.json"
       },
-      "nouveautes": "https://play.zimb.app/api/v1/nouveautes.json"
+      "nouveautes": "https://play.zimb.app/api/v1/nouveautes.json",
+      "fiche": "https://play.zimb.app/f/<slug>/",
+      "element": "https://play.zimb.app/api/v1/elements/<slug>.json"
     },
     {
       "id": "cine",
