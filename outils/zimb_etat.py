@@ -26,13 +26,16 @@ def telecharger(projet, fichiers):
         origine = "base"
         if v is None and amorce:
             try:
-                with urllib.request.urlopen(f"{amorce}/{os.path.basename(f)}", timeout=60) as r:
+                source = f[len("_site/"):] if f.startswith("_site/") else f  # même chemin que dans l'ancien dépôt
+                with urllib.request.urlopen(f"{amorce}/{source}", timeout=60) as r:
                     v, origine = json.loads(r.read().decode("utf-8")), "amorce"
             except Exception as e:
                 print(f"  {f} : rien dans la base ni à l'amorce ({e})")
         if v is None:
             print(f"  {f} : absent, le relevé partira de zéro")
             continue
+        if os.path.dirname(f):
+            os.makedirs(os.path.dirname(f), exist_ok=True)
         with open(f, "w", encoding="utf-8") as o:
             json.dump(v, o, ensure_ascii=False, separators=(",", ":"))
         print(f"  {f} : {os.path.getsize(f) // 1024} Ko ({origine})")
