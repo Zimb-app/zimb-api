@@ -79,7 +79,8 @@
       "synchronisation": {
         "mode": "manifeste",
         "manifeste": "https://tv.zimb.app/api/v1/manifeste.json"
-      }
+      },
+      "nouveautes": "https://tv.zimb.app/api/v1/nouveautes.json"
     },
     {
       "id": "play",
@@ -160,7 +161,8 @@
       "synchronisation": {
         "mode": "manifeste",
         "manifeste": "https://play.zimb.app/api/v1/manifeste.json"
-      }
+      },
+      "nouveautes": "https://play.zimb.app/api/v1/nouveautes.json"
     },
     {
       "id": "cine",
@@ -216,7 +218,8 @@
       "synchronisation": {
         "mode": "manifeste",
         "manifeste": "https://cine.zimb.app/api/v1/manifeste.json"
-      }
+      },
+      "nouveautes": "https://cine.zimb.app/api/v1/nouveautes.json"
     },
     {
       "id": "news",
@@ -262,7 +265,8 @@
       "synchronisation": {
         "mode": "curseur",
         "changements": "https://rtygalgkixjttiezdcym.supabase.co/rest/v1/rpc/api_v1_changements?lim=100&apikey=sb_publishable_BvcBt8lwp1wM5sD5_zn2rQ_R7ngt8-p"
-      }
+      },
+      "nouveautes": "https://rtygalgkixjttiezdcym.supabase.co/rest/v1/rpc/api_v1_changements?lim=100&apikey=sb_publishable_BvcBt8lwp1wM5sD5_zn2rQ_R7ngt8-p"
     }
   ],
   "types": {

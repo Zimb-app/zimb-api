@@ -80,6 +80,11 @@ Algorithme de l'application, pour une catégorie dont elle a la révision `r` en
 
 Les **nouveautés** d'une catégorie depuis la dernière visite sont exactement les `ajouts` appliqués.
 
+Plus simple pour un affichage « quoi de neuf » : `nouveautes.json` (adresse dans `categories[].nouveautes`)
+liste les arrivées des 7 derniers jours, au plus 10 par jour, avec leur date `ajoute_le` et une version courte
+de l'élément (`id`, `type`, `titre`, `sous_titre`, `image`, `url`, `etiquettes`, `dispo_nc`, `date`, `note`).
+Filtrer sur `ajoute_le > dernière visite` suffit. Pour news, `nouveautes` pointe vers `api_v1_changements`.
+
 Une révision n'est créée que si un élément a réellement changé. Les champs listés dans `volatils`
 (popularité, nombre de votes ou d'installations) ne déclenchent pas de révision à eux seuls : leur valeur est
 rafraîchie la prochaine fois que l'élément change pour une autre raison. Les journaux sont gardés 30 jours
