@@ -75,7 +75,11 @@
           "champ": "details.popularite",
           "ordre": "desc"
         }
-      ]
+      ],
+      "synchronisation": {
+        "mode": "manifeste",
+        "manifeste": "https://tv.zimb.app/api/v1/manifeste.json"
+      }
     },
     {
       "id": "play",
@@ -152,7 +156,11 @@
           "ordre": "desc",
           "note": "Android : installations ; PC : nombre d'avis Steam (details.avis_total)"
         }
-      ]
+      ],
+      "synchronisation": {
+        "mode": "manifeste",
+        "manifeste": "https://play.zimb.app/api/v1/manifeste.json"
+      }
     },
     {
       "id": "cine",
@@ -204,7 +212,11 @@
           "champ": "titre",
           "ordre": "asc"
         }
-      ]
+      ],
+      "synchronisation": {
+        "mode": "manifeste",
+        "manifeste": "https://cine.zimb.app/api/v1/manifeste.json"
+      }
     },
     {
       "id": "news",
@@ -246,7 +258,11 @@
           "champ": "details.nb_sources",
           "ordre": "desc"
         }
-      ]
+      ],
+      "synchronisation": {
+        "mode": "curseur",
+        "changements": "https://rtygalgkixjttiezdcym.supabase.co/rest/v1/rpc/api_v1_changements?lim=100&apikey=sb_publishable_BvcBt8lwp1wM5sD5_zn2rQ_R7ngt8-p"
+      }
     }
   ],
   "types": {
@@ -288,5 +304,6 @@
         "#F1F6F9"
       ]
     }
-  }
+  },
+  "synchronisation": "https://github.com/Zimb/zimb-api#synchronisation"
 }

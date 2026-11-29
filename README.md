@@ -54,6 +54,45 @@ Schéma : [`v1/element.schema.json`](v1/element.schema.json).
 Règle de version : au sein de `v1`, des champs peuvent **s'ajouter**, jamais disparaître ni changer de sens.
 Un changement incompatible donnera `v2`, publié à côté de `v1`.
 
+## Synchronisation
+
+L'application ne télécharge que ce qui a changé. Chaque catégorie indique son mode dans `index.json` ›
+`categories[].synchronisation`.
+
+### Mode « manifeste » (tv, play, cine : fichiers statiques)
+
+Chaque projet publie dans `api/v1/` :
+
+| Fichier | Contenu | Taille typique |
+|---|---|---|
+| `manifeste.json` | `revision` actuelle, `rattrapable_depuis`, liste `journal` des dernières révisions (`revision`, `maj`, nombre d'ajouts, de modifs et de suppressions, `octets`, `url`) | 0,3 à 5 Ko |
+| `journal/<n>.json` | Passage de la révision `n-1` à `n` : `ajouts` et `modifs` (éléments complets), `suppressions` (id) | quelques Ko |
+| `catalogue.json` | Le catalogue complet, avec son `revision` | 75 à 700 Ko |
+| `empreintes.json` | `{id: empreinte}` de chaque élément, pour contrôler un cache local | 10 Ko |
+
+Algorithme de l'application, pour une catégorie dont elle a la révision `r` en cache :
+
+1. Lire `manifeste.json` (requête minuscule, à chaque ouverture ou en tâche de fond).
+2. `r == revision` : rien à faire.
+3. `r >= rattrapable_depuis` : télécharger les journaux `r+1` … `revision` (dans l'ordre), et pour chacun
+   ajouter/remplacer les `ajouts` et `modifs` par `id`, retirer les `suppressions`.
+4. Sinon (premier lancement, ou plus de 30 jours de retard) : télécharger `catalogue.json` et repartir de sa `revision`.
+
+Les **nouveautés** d'une catégorie depuis la dernière visite sont exactement les `ajouts` appliqués.
+
+Une révision n'est créée que si un élément a réellement changé. Les champs listés dans `volatils`
+(popularité, nombre de votes ou d'installations) ne déclenchent pas de révision à eux seuls : leur valeur est
+rafraîchie la prochaine fois que l'élément change pour une autre raison. Les journaux sont gardés 30 jours
+(400 révisions au plus). Le code commun est dans [`outils/manifeste.py`](outils/manifeste.py), copié dans chaque projet.
+
+### Mode « curseur » (news : données vivantes Supabase)
+
+`GET …/rpc/api_v1_changements?depuis=<date>&apres_id=<id>&lim=100&apikey=<clé publique>` renvoie
+`{ version, projet, maj, elements[], curseur: {depuis, apres_id}, suite }` : les histoires nouvelles ou modifiées
+après le curseur, dans la forme commune. Sans curseur : les dernières 48 heures. Tant que `suite` vaut `true`,
+rappeler avec le `curseur` renvoyé. Pas de suppressions : l'application oublie les histoires dont
+`details.derniere_vue` a plus de 7 jours.
+
 ## `details` par projet
 
 - **tv** : `tmdb_id`, `titre_original`, `langue_originale`, `fond`, `date_sortie`, `votes_tmdb`, `popularite`, `genres`,
