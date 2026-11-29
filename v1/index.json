@@ -80,7 +80,7 @@
     {
       "id": "play",
       "nom": "Jeux",
-      "accroche": "Accès anticipé et nouveautés Android, vérifiés sur le Play Store NC",
+      "accroche": "Android vérifié sur le Play Store NC, sorties Steam de la semaine, jeux PC offerts",
       "site": "https://play.zimb.app",
       "index": "https://play.zimb.app/api/v1/index.json",
       "catalogue": "https://play.zimb.app/api/v1/catalogue.json",
@@ -91,8 +91,17 @@
       "couleur_encre": "#047857",
       "couleur_douce": "#D1FAE5",
       "icone": "sports_esports",
-      "frequence": "quotidienne",
+      "frequence": "quotidienne ; jeux offerts toutes les 6 heures",
       "facettes": [
+        {
+          "id": "plateforme",
+          "nom": "Plateforme",
+          "champ": "details.plateforme",
+          "valeurs": {
+            "Android": "Android",
+            "PC": "PC"
+          }
+        },
         {
           "id": "phase",
           "nom": "Phase",
@@ -103,7 +112,8 @@
             "alpha": "Alpha",
             "test": "En test",
             "sortie": "Sortie",
-            "nouveaute_play": "Nouveauté Play"
+            "nouveaute_play": "Nouveauté Play",
+            "offert": "Offert"
           }
         },
         {
@@ -139,7 +149,8 @@
           "id": "popularite",
           "nom": "Popularité",
           "champ": "details.installations_n",
-          "ordre": "desc"
+          "ordre": "desc",
+          "note": "Android : installations ; PC : nombre d'avis Steam (details.avis_total)"
         }
       ]
     },
