@@ -123,7 +123,12 @@
         },
         "details": {
           "type": "object",
-          "description": "Champs propres au projet, décrits dans le README."
+          "description": "Champs propres au projet, décrits dans le README. « images » est commun aux projets qui hébergent leurs images.",
+          "properties": {
+            "images": {
+              "$ref": "#/$defs/images"
+            }
+          }
         },
         "page": {
           "type": [
@@ -155,6 +160,31 @@
             "type": "object"
           }
         }
+      }
+    },
+    "images": {
+      "type": "object",
+      "description": "Versions légères (WebP) des images de l'élément, hébergées par zimb (bucket « images » de Supabase Storage). Préférer ces adresses quand elles existent ; sinon, garder « image » et les images d'origine de « details ». Le paramètre « ?v= » change quand l'image change : l'adresse peut servir de clé de cache. Chaque clé est facultative ; d'autres formats pourront s'ajouter.",
+      "properties": {
+        "carre": {
+          "type": "string",
+          "format": "uri",
+          "description": "Carré, 480 × 480 : icône d'un jeu Android, capture d'un jeu PC recadrée."
+        },
+        "portrait": {
+          "type": "string",
+          "format": "uri",
+          "description": "Affiche, 600 px de large (ciné)."
+        },
+        "paysage": {
+          "type": "string",
+          "format": "uri",
+          "description": "Bannière, 1024 px de large (jeux Android)."
+        }
+      },
+      "additionalProperties": {
+        "type": "string",
+        "format": "uri"
       }
     }
   }

@@ -67,6 +67,7 @@ Quand `obligatoire` vaut `true`, une application qui affiche ces données doit a
 - **IGDB** (jeux) : la source doit être citée, avec un lien vers igdb.com.
 - **Boutiques, cinémas et journaux** : leurs noms, images et textes appartiennent à leurs propriétaires.
   L'API sert les sites zimb et l'application Zimb. Elle n'est pas une base de données à réutiliser.
+  Cela vaut aussi pour les versions légères de leurs images (`details.images`, bucket `images`).
 
 ## Synchronisation
 
@@ -119,8 +120,28 @@ rappeler avec le `curseur` renvoyé. Pas de suppressions : l'application oublie 
   `rang_incontournable`, `lien_tmdb`, `netflix` (`id`, `verifie_nc`, `disponible_nc`, `date_verification`).
 - **play** : `paquet`, `phase`, `a_venir`, `preuves_test`, `editeur`, `genre`, `styles`, `installations(_n)`,
   `note_play`, `votes`, `prix`, `devise`, `achats_integres`, `age`, `maj_play`, `captures`, `banniere`,
-  `description_complete`, `igdb`, `vu_le`, `dispo_nc_depuis`.
+  `description_complete`, `igdb`, `vu_le`, `dispo_nc_depuis`, `images` (`carre`, `paysage`).
 - **cine** : `film`, `duree_min`, `age`, `genres`, `affiche`, `reserver` (`cc`, `or`), `bande_annonce`, `nb_seances`,
-  `prochaines_seances` (`cinema`, `debut`, `version`, `options`). Toutes les séances : `seances.json`.
+  `prochaines_seances` (`cinema`, `debut`, `version`, `options`), `images` (`portrait`). Toutes les séances : `seances.json`.
+
+### `details.images` : images légères (play, cine)
+
+Les boutiques et les cinémas publient des images lourdes (icône du Play Store 512 px ≈ 350 Ko, bannière ≈ 900 Ko,
+affiche Cinécity ≈ 500 Ko). Les relevés en déposent une version WebP dans le bucket public `images` de la base
+zimb (Supabase Storage) et l'élément les donne dans `details.images` :
+
+| Clé | Format | play | cine |
+|---|---|---|---|
+| `carre` | 480 × 480 | icône (Android) ; première capture, sinon l'image du jeu, recadrée (PC) | — |
+| `portrait` | 600 px de large | — | affiche |
+| `paysage` | 1024 px de large | bannière (Android) | — |
+
+- Chaque clé est facultative : quand elle manque, garder `image` et les images d'origine de `details`.
+- Adresse : `https://tsjehdeifdpdzyzzdhup.supabase.co/storage/v1/object/public/images/<projet>/<slug>/<nom>.webp?v=<empreinte>`.
+  `?v=` change seulement quand l'image change : l'adresse peut servir de clé de cache, sans retéléchargement.
+- Une image n'est envoyée que si elle a changé, et retirée du bucket quand l'élément quitte le catalogue.
+- Lecture par adresse seulement (pas de listage) ; écriture réservée aux relevés (clé secrète).
+  Code commun : [`outils/zimb_images.py`](outils/zimb_images.py) ; bucket : [`supabase/migrations/20261129200000_images.sql`](supabase/migrations/20261129200000_images.sql).
+- Hors bucket : les affiches TMDB (streaming) restent sur le CDN de TMDB, les captures restent aux sources.
 - **news** : `categorie`, `premiere_vue`, `derniere_vue`, `maj`, `nb_sources`, `nb_articles`, `nb_versions`, `tags`,
   `sources` (`url`, `title`, `domain`, `at`).
