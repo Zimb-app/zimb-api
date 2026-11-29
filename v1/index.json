@@ -290,6 +290,8 @@
         "changements": "https://tsjehdeifdpdzyzzdhup.supabase.co/rest/v1/rpc/api_v1_changements?lim=100&apikey=sb_publishable_lR_bdtuSZOh6CF4LcfeHZA_XoVrwa0L"
       },
       "nouveautes": "https://tsjehdeifdpdzyzzdhup.supabase.co/rest/v1/rpc/api_v1_changements?lim=100&apikey=sb_publishable_lR_bdtuSZOh6CF4LcfeHZA_XoVrwa0L",
+      "a_la_une": "https://tsjehdeifdpdzyzzdhup.supabase.co/rest/v1/rpc/api_v1_a_la_une?heures=3&lim=10&apikey=sb_publishable_lR_bdtuSZOh6CF4LcfeHZA_XoVrwa0L",
+      "sujets_de_la_semaine": "https://tsjehdeifdpdzyzzdhup.supabase.co/rest/v1/rpc/week_topics?days=7&lim=14&apikey=sb_publishable_lR_bdtuSZOh6CF4LcfeHZA_XoVrwa0L",
       "attribution": {
         "texte": "Titres et liens des articles : leurs journaux ; résumés écrits par zimb.",
         "obligatoire": false

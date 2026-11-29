@@ -148,4 +148,11 @@ zimb (Supabase Storage) et l'élément les donne dans `details.images` :
   Code commun : [`outils/zimb_images.py`](outils/zimb_images.py) ; bucket : [`supabase/migrations/20261129200000_images.sql`](supabase/migrations/20261129200000_images.sql).
 - Hors bucket : les affiches TMDB (streaming) restent sur le CDN de TMDB, les captures restent aux sources.
 - **news** : `categorie`, `premiere_vue`, `derniere_vue`, `maj`, `nb_sources`, `nb_articles`, `nb_versions`, `tags`,
-  `sources` (`url`, `title`, `domain`, `at`).
+  `sources` (`url`, `title`, `domain`, `at`), `evolutions` (les 10 dernières, la plus récente d'abord : `texte`, `le`).
+  Dans `a_la_une` seulement : `rang`, `score`, `nb_sources_fenetre` et `nb_articles_fenetre` (médias et articles des
+  `heures` dernières heures).
+  - `a_la_une` (catégorie news de l'index) : « En ce moment », les histoires classées selon le nombre de médias
+    différents qui en ont parlé ces 3 dernières heures, les plus récents comptant davantage
+    (`{ version, projet, maj, heures, elements[] }`, éléments dans la forme commune, par rang).
+  - `sujets_de_la_semaine` : `[{ tag, n_threads, n_days, last_seen, categories }]`, les sujets portés par au moins
+    deux histoires sur 7 jours ; `tag` est une valeur de la facette `sujet` (`details.tags`).
