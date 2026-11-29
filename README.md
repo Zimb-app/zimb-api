@@ -16,8 +16,8 @@ Tout est servi en JSON, en UTF-8, avec `Access-Control-Allow-Origin: *`.
 ## `v1/index.json`
 
 Liste des **catégories**. Pour chacune : `id`, `nom`, `accroche`, `site`, `index`, `catalogue` (URL complète, prête à
-charger), `types`, `couleur` (accent de la catégorie dans l'application), `icone` (nom Material Symbols), `frequence`,
-`facettes` (filtres proposés) et `tris`. Une facette désigne le champ qu'elle filtre (`champ`, chemin pointé,
+charger), `types`, `couleur` (accent : dégradés et décor), `couleur_encre` (textes et boutons pleins, contraste ≥ 4,5:1 sur blanc), `couleur_douce` (fonds de puces et d'icônes), `icone` (nom Material Symbols), `frequence`,
+`facettes` (filtres proposés) et `tris`. La clé `couleurs` donne la base commune (fond, surface, encre…) et les couleurs du badge de disponibilité NC. Une facette désigne le champ qu'elle filtre (`champ`, chemin pointé,
 `[]` pour parcourir une liste) et, si besoin, les libellés de ses valeurs (`valeurs`).
 
 L'application n'a donc rien de câblé par catégorie : ajouter une catégorie, c'est ajouter une entrée ici.
