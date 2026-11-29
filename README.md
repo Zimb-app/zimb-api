@@ -56,6 +56,18 @@ Schéma : [`v1/element.schema.json`](v1/element.schema.json).
 Règle de version : au sein de `v1`, des champs peuvent **s'ajouter**, jamais disparaître ni changer de sens.
 Un changement incompatible donnera `v2`, publié à côté de `v1`.
 
+## Sources et conditions
+
+Chaque catégorie de `v1/index.json` a une entrée `attribution` : `texte`, et parfois `logo` et `lien`.
+Quand `obligatoire` vaut `true`, une application qui affiche ces données doit afficher cette mention.
+
+- **TMDB** (streaming) : le logo et la phrase d'attribution sont exigés par les conditions de l'API TMDB.
+  L'usage doit rester non commercial : pas de publicité ni de revenus, sinon il faut une licence TMDB.
+  Les données ne peuvent pas être gardées en cache plus de 6 mois.
+- **IGDB** (jeux) : la source doit être citée, avec un lien vers igdb.com.
+- **Boutiques, cinémas et journaux** : leurs noms, images et textes appartiennent à leurs propriétaires.
+  L'API sert les sites zimb et l'application Zimb. Elle n'est pas une base de données à réutiliser.
+
 ## Synchronisation
 
 L'application ne télécharge que ce qui a changé. Chaque catégorie indique son mode dans `index.json` ›

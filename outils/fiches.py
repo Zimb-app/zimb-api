@@ -2,13 +2,14 @@
 
     import fiches
     fiches.preparer(elements, site)          # ajoute à chaque élément "page" et "api" (avant manifeste.publier)
-    fiches.publier(racine, site, nom_site, elements, sections=..., infos=..., couleur=...)
+    fiches.publier(racine, site, nom_site, elements, sections=..., infos=..., couleur=..., mention=...)
 
 Écrit, pour chaque élément :
   api/v1/elements/<slug>.json   l'élément complet (avec "medias")
   f/<slug>/index.html           une page statique légère : aperçu de partage (Open Graph), image, description,
                                 vidéos (image d'abord, lecteur YouTube sans cookies chargé au clic seulement),
-                                sections propres au projet, infos.
+                                sections propres au projet, infos, et en pied la mention des sources (« mention »,
+                                HTML : attribution exigée par TMDB, IGDB…).
 Un fichier n'est réécrit que si son contenu change ; les éléments disparus perdent leur page et leur endpoint.
 """
 import html, json, os, re, shutil
@@ -56,7 +57,7 @@ h2{margin:0 0 8px;font-weight:400;font-size:.8rem;letter-spacing:1.2px;text-tran
 .video iframe{width:100%;height:100%;border:0;display:block}.note{font-size:.8rem;color:var(--grey);font-style:italic}
 dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:0}dt{color:var(--grey);font-size:.9rem}dd{margin:0;overflow-wrap:anywhere}
 .lignes{margin:0;padding:0;list-style:none}.lignes li{padding:6px 0;border-top:1px solid var(--faint);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-footer{padding:14px 0 30px;color:var(--grey);font-size:.85rem}
+footer{padding:14px 0 30px;color:var(--grey);font-size:.85rem}footer p{margin:0 0 6px}.mention img{height:12px;width:auto;vertical-align:middle;margin-right:6px}
 @media (max-width:560px){.tete{grid-template-columns:minmax(0,1fr) 96px}.tete img{width:96px}}"""
 
 JS = """document.addEventListener('click',function(e){var b=e.target.closest('.video[data-yt]');if(!b)return;
@@ -65,7 +66,7 @@ f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFulls
 b.replaceChildren(f);b.removeAttribute('data-yt');b.style.cursor='default'});"""
 
 
-def page(e, site, nom_site, couleur, sections, infos, badge_nc=True):
+def page(e, site, nom_site, couleur, sections, infos, badge_nc=True, mention=""):
     titre, sous = e.get("titre") or "", e.get("sous_titre") or ""
     desc = (e.get("description") or "").strip()
     img = e.get("image")
@@ -105,7 +106,7 @@ def page(e, site, nom_site, couleur, sections, infos, badge_nc=True):
 {f'<img src="{E(img)}" alt="">' if img else ""}</div>
 {f'<section><h2>Résumé</h2><p class="desc">{E(desc)}</p></section>' if desc else ""}
 {videos}{propres}{bloc_infos}
-<footer>Données : <a href="{E(e.get("api"))}">{E(e.get("api", "").replace("https://", ""))}</a></footer>
+<footer>{f'<p class="mention">{mention}</p>' if mention else ""}<p>Données : <a href="{E(e.get("api"))}">{E(e.get("api", "").replace("https://", ""))}</a></p></footer>
 </div><script>{JS}</script></body></html>
 """
 
@@ -119,7 +120,7 @@ def _ecrire_si_change(chemin, texte):
     return True
 
 
-def publier(racine, site, nom_site, elements, sections=None, infos=None, couleur="#100F0F", badge_nc=True):
+def publier(racine, site, nom_site, elements, sections=None, infos=None, couleur="#100F0F", badge_nc=True, mention=""):
     """Écrit endpoints et pages ; retourne (nb écrits, nb supprimés)."""
     d_api = os.path.join(racine, "api", "v1", "elements")
     d_pages = os.path.join(racine, "f")
@@ -129,7 +130,7 @@ def publier(racine, site, nom_site, elements, sections=None, infos=None, couleur
         gardes.add(s)
         ecrits += _ecrire_si_change(os.path.join(d_api, f"{s}.json"),
                                     json.dumps({"version": 1, "element": e}, ensure_ascii=False, separators=(",", ":")))
-        ecrits += _ecrire_si_change(os.path.join(d_pages, s, "index.html"), page(e, site, nom_site, couleur, sections, infos, badge_nc))
+        ecrits += _ecrire_si_change(os.path.join(d_pages, s, "index.html"), page(e, site, nom_site, couleur, sections, infos, badge_nc, mention))
     supprimes = 0
     if os.path.isdir(d_api):
         for n in os.listdir(d_api):
