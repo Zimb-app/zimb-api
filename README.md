@@ -118,6 +118,10 @@ rappeler avec le `curseur` renvoyé. Pas de suppressions : l'application oublie 
 - **tv** : `tmdb_id`, `titre_original`, `langue_originale`, `fond`, `date_sortie`, `votes_tmdb`, `popularite`, `genres`,
   `plateformes` (`nom`, `regions`, `logo`), `listes`, `date_ajout`, `ajout_sur`, `motif_ajout`, `date_avenir`, `recence`,
   `rang_incontournable`, `lien_tmdb`, `netflix` (`id`, `verifie_nc`, `disponible_nc`, `date_verification`).
+  `recence` d'une série : `date` (première diffusion), `nb_saisons`, `saison` et `episode` du dernier épisode sorti
+  et sa date `dernier_episode`, `saisons` (`numero`, `date` du premier épisode, `episodes` ; épisodes spéciaux exclus)
+  et `prochain` (`date`, `saison`, `episode`, ou `null`). Sortie récente, comme sur tv.zimb.app : série lancée depuis
+  moins d'un an, ou saison 2 et plus dont un épisode est sorti depuis moins de 60 jours.
 - **play** : `paquet`, `phase`, `a_venir`, `preuves_test`, `editeur`, `genre`, `styles`, `installations(_n)`,
   `note_play`, `votes`, `prix`, `devise`, `achats_integres`, `age`, `maj_play`, `captures`, `banniere`,
   `description_complete`, `igdb`, `vu_le`, `dispo_nc_depuis`, `images` (`carre`, `paysage`).
