@@ -80,7 +80,8 @@
         "mode": "manifeste",
         "manifeste": "https://tv.zimb.app/api/v1/manifeste.json"
       },
-      "nouveautes": "https://tv.zimb.app/api/v1/nouveautes.json"
+      "nouveautes": "https://tv.zimb.app/api/v1/nouveautes.json",
+      "departs": "https://tv.zimb.app/api/v1/departs.json"
     },
     {
       "id": "play",
