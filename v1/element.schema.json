@@ -4,30 +4,157 @@
   "title": "Catalogue zimb v1",
   "description": "Forme commune des catalogues des projets zimb (tv, play, cine, news). Chaque projet publie un catalogue de cette forme ; « details » porte les champs propres au projet.",
   "type": "object",
-  "required": ["version", "projet", "elements"],
+  "required": [
+    "version",
+    "projet",
+    "elements"
+  ],
   "properties": {
-    "version": { "const": 1 },
-    "projet": { "type": "string", "enum": ["tv", "play", "cine", "news"] },
-    "maj": { "type": ["string", "null"], "description": "Date ISO 8601 de la dernière mise à jour des données." },
-    "elements": { "type": "array", "items": { "$ref": "#/$defs/element" } }
+    "version": {
+      "const": 1
+    },
+    "projet": {
+      "type": "string",
+      "enum": [
+        "tv",
+        "play",
+        "cine",
+        "news"
+      ]
+    },
+    "maj": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date ISO 8601 de la dernière mise à jour des données."
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/element"
+      }
+    }
   },
   "$defs": {
     "element": {
       "type": "object",
-      "required": ["id", "type", "titre"],
+      "required": [
+        "id",
+        "type",
+        "titre"
+      ],
       "properties": {
-        "id": { "type": "string", "description": "Identifiant stable, préfixé par le projet : « tv:movie-123 », « play:com.exemple », « cine:karma », « news:1215 »." },
-        "type": { "type": "string", "enum": ["film", "serie", "jeu", "histoire"] },
-        "titre": { "type": "string" },
-        "sous_titre": { "type": ["string", "null"], "description": "Une ligne courte, prête à afficher sous le titre." },
-        "description": { "type": ["string", "null"], "description": "Résumé en texte brut." },
-        "image": { "type": ["string", "null"], "format": "uri", "description": "Affiche, icône ou vignette (URL absolue)." },
-        "url": { "type": ["string", "null"], "format": "uri", "description": "Où aller : plateforme, Play Store, réservation, article source." },
-        "etiquettes": { "type": "array", "items": { "type": "string" }, "description": "Libellés prêts à afficher, du plus important au moins important." },
-        "dispo_nc": { "type": ["boolean", "null"], "description": "true : vérifié disponible en Nouvelle-Calédonie ; false : vérifié absent ; null : non vérifié ou sans objet." },
-        "date": { "type": ["string", "null"], "description": "Date ISO de référence pour trier : ajout, sortie, prochaine séance, dernière mise à jour." },
-        "note": { "type": ["number", "null"], "minimum": 0, "maximum": 10, "description": "Note sur 10 (TMDB, Play Store ramené sur 10)." },
-        "details": { "type": "object", "description": "Champs propres au projet, décrits dans le README." }
+        "id": {
+          "type": "string",
+          "description": "Identifiant stable, préfixé par le projet : « tv:movie-123 », « play:com.exemple », « cine:karma », « news:1215 »."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "film",
+            "serie",
+            "jeu",
+            "histoire"
+          ]
+        },
+        "titre": {
+          "type": "string"
+        },
+        "sous_titre": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Une ligne courte, prête à afficher sous le titre."
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Résumé en texte brut."
+        },
+        "image": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri",
+          "description": "Affiche, icône ou vignette (URL absolue)."
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri",
+          "description": "Où aller : plateforme, Play Store, réservation, article source."
+        },
+        "etiquettes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Libellés prêts à afficher, du plus important au moins important."
+        },
+        "dispo_nc": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "true : vérifié disponible en Nouvelle-Calédonie ; false : vérifié absent ; null : non vérifié ou sans objet."
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date ISO de référence pour trier : ajout, sortie, prochaine séance, dernière mise à jour."
+        },
+        "note": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Note sur 10 (TMDB, Play Store ramené sur 10)."
+        },
+        "details": {
+          "type": "object",
+          "description": "Champs propres au projet, décrits dans le README."
+        },
+        "page": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri",
+          "description": "Page de l'élément sur son site (fiche partageable)."
+        },
+        "api": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri",
+          "description": "Endpoint JSON de l'élément seul (api/v1/elements/<slug>.json)."
+        },
+        "action": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Libellé du bouton qui mène à `url` (« Réserver », « Voir sur Netflix »…)."
+        },
+        "medias": {
+          "type": "array",
+          "description": "Vidéos : {type: « youtube », id, titre, langue}.",
+          "items": {
+            "type": "object"
+          }
+        }
       }
     }
   }

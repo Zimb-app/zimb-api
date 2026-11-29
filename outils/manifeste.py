@@ -61,7 +61,7 @@ def empreinte(element, volatils=()):
 NOUVEAUTES_JOURS = 7     # nouveautes.json : les arrivées des 7 derniers jours
 NOUVEAUTES_PAR_JOUR = 10 # au plus 10 par jour, les mieux classées
 NOUMEA = timezone(timedelta(hours=11))
-CHAMPS_COURTS = ("id", "type", "titre", "sous_titre", "image", "url", "etiquettes", "dispo_nc", "date", "note")
+CHAMPS_COURTS = ("id", "type", "titre", "sous_titre", "image", "url", "page", "etiquettes", "dispo_nc", "date", "note")
 
 
 def _instant(valeur):

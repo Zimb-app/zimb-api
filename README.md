@@ -50,6 +50,8 @@ Schéma : [`v1/element.schema.json`](v1/element.schema.json).
 | `date` | Date de référence pour trier (ajout, sortie, prochaine séance, dernière mise à jour). |
 | `note` | Sur 10, ou `null`. |
 | `details` | Champs propres au projet (voir l'`index.json` de chaque projet). |
+| `page`, `api` | La fiche de l'élément sur son site (`https://<site>/f/<slug>/`) et son endpoint seul (`https://<site>/api/v1/elements/<slug>.json`). Ciné et streaming pour l'instant. |
+| `action`, `medias` | Le libellé du bouton vers `url`, et les vidéos (`{type: "youtube", id, titre, langue}`). |
 
 Règle de version : au sein de `v1`, des champs peuvent **s'ajouter**, jamais disparaître ni changer de sens.
 Un changement incompatible donnera `v2`, publié à côté de `v1`.
