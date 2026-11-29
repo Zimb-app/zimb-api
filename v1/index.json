@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "nom": "Zimb",
+  "description": "Ce qui est vraiment disponible en Nouvelle-Calédonie : streaming, jeux, cinéma et actualités.",
+  "contrat": "https://api.zimb.app/v1/element.schema.json",
+  "documentation": "https://github.com/Zimb/zimb-api#readme",
+  "fuseau": "Pacific/Noumea",
+  "categories": [
+    {
+      "id": "tv",
+      "nom": "Streaming",
+      "accroche": "Nouveautés des plateformes, Netflix vérifié en NC",
+      "site": "https://tv.zimb.app",
+      "index": "https://tv.zimb.app/api/v1/index.json",
+      "catalogue": "https://tv.zimb.app/api/v1/catalogue.json",
+      "types": ["film", "serie"],
+      "couleur": "#8B5CF6",
+      "icone": "live_tv",
+      "frequence": "quotidienne",
+      "facettes": [
+        { "id": "liste", "nom": "Liste", "champ": "details.listes", "valeurs": { "aujourdhui": "Aujourd'hui", "a_laffiche": "À l'affiche", "a_venir": "À venir", "incontournables": "Incontournables", "archive": "Archive 7 jours" } },
+        { "id": "plateforme", "nom": "Plateforme", "champ": "details.plateformes[].nom" },
+        { "id": "type", "nom": "Type", "champ": "type" },
+        { "id": "genre", "nom": "Genre", "champ": "details.genres" },
+        { "id": "dispo_nc", "nom": "En NC", "champ": "dispo_nc" }
+      ],
+      "tris": [
+        { "id": "date", "nom": "Date", "champ": "date", "ordre": "desc" },
+        { "id": "note", "nom": "Note", "champ": "note", "ordre": "desc" },
+        { "id": "popularite", "nom": "Popularité", "champ": "details.popularite", "ordre": "desc" }
+      ]
+    },
+    {
+      "id": "play",
+      "nom": "Jeux",
+      "accroche": "Accès anticipé et nouveautés Android, vérifiés sur le Play Store NC",
+      "site": "https://play.zimb.app",
+      "index": "https://play.zimb.app/api/v1/index.json",
+      "catalogue": "https://play.zimb.app/api/v1/catalogue.json",
+      "types": ["jeu"],
+      "couleur": "#10B981",
+      "icone": "sports_esports",
+      "frequence": "quotidienne",
+      "facettes": [
+        { "id": "phase", "nom": "Phase", "champ": "details.phase", "valeurs": { "acces_anticipe": "Accès anticipé", "beta": "Bêta", "alpha": "Alpha", "test": "En test", "sortie": "Sortie", "nouveaute_play": "Nouveauté Play" } },
+        { "id": "style", "nom": "Style", "champ": "details.styles" },
+        { "id": "genre", "nom": "Genre", "champ": "details.genre" },
+        { "id": "dispo_nc", "nom": "En NC", "champ": "dispo_nc" }
+      ],
+      "tris": [
+        { "id": "date", "nom": "Date", "champ": "date", "ordre": "desc" },
+        { "id": "note", "nom": "Note", "champ": "note", "ordre": "desc" },
+        { "id": "popularite", "nom": "Popularité", "champ": "details.installations_n", "ordre": "desc" }
+      ]
+    },
+    {
+      "id": "cine",
+      "nom": "Ciné",
+      "accroche": "Séances de Cinécity et d'Origin cinéma",
+      "site": "https://cine.zimb.app",
+      "index": "https://cine.zimb.app/api/v1/index.json",
+      "catalogue": "https://cine.zimb.app/api/v1/catalogue.json",
+      "seances": "https://cine.zimb.app/api/v1/seances.json",
+      "types": ["film"],
+      "couleur": "#F97316",
+      "icone": "movie",
+      "frequence": "toutes les 2 heures",
+      "facettes": [
+        { "id": "cinema", "nom": "Salle", "champ": "details.prochaines_seances[].cinema", "valeurs": { "cc": "Cinécity", "or": "Origin cinéma" } },
+        { "id": "version", "nom": "Version", "champ": "details.prochaines_seances[].version" },
+        { "id": "genre", "nom": "Genre", "champ": "details.genres" }
+      ],
+      "tris": [
+        { "id": "prochaine", "nom": "Prochaine séance", "champ": "date", "ordre": "asc" },
+        { "id": "titre", "nom": "Titre", "champ": "titre", "ordre": "asc" }
+      ]
+    },
+    {
+      "id": "news",
+      "nom": "Actus",
+      "accroche": "Les histoires dont la presse francophone parle le plus",
+      "site": "https://news.zimb.app",
+      "index": "https://news.zimb.app/api/v1/index.json",
+      "catalogue": "https://rtygalgkixjttiezdcym.supabase.co/rest/v1/rpc/api_v1_catalogue?lim=50&apikey=sb_publishable_BvcBt8lwp1wM5sD5_zn2rQ_R7ngt8-p",
+      "types": ["histoire"],
+      "couleur": "#0EA5E9",
+      "icone": "newspaper",
+      "frequence": "toutes les 10 à 20 minutes",
+      "facettes": [
+        { "id": "categorie", "nom": "Rubrique", "champ": "details.categorie" },
+        { "id": "sujet", "nom": "Sujet", "champ": "details.tags" }
+      ],
+      "tris": [
+        { "id": "date", "nom": "Plus récentes", "champ": "date", "ordre": "desc" },
+        { "id": "sources", "nom": "Plus suivies", "champ": "details.nb_sources", "ordre": "desc" }
+      ]
+    }
+  ],
+  "types": {
+    "film": { "nom": "Film", "pluriel": "Films" },
+    "serie": { "nom": "Série", "pluriel": "Séries" },
+    "jeu": { "nom": "Jeu", "pluriel": "Jeux" },
+    "histoire": { "nom": "Histoire", "pluriel": "Histoires" }
+  }
+}
