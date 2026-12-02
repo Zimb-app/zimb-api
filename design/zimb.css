@@ -1,0 +1,351 @@
+/* Zimb : feuille de style commune (voir DESIGN.md, « Le programme de la semaine »).
+   Servie par https://api.zimb.app/design/zimb.css, chargée par le hub, les sites et les fiches.
+   Jetons, polices hébergées, base typographique et composants préfixés « z- ».
+   Les anciens noms des sites (--paper, --ink, --grey…) restent des alias, le temps de la migration.
+   EB Garamond : SIL Open Font License 1.1, voir polices/OFL.txt. */
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("polices/eb-garamond.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("polices/eb-garamond-italique.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Jetons ---------- */
+:root {
+  color-scheme: light;
+  --papier: #FFFCF0;
+  --encre: #100F0F;
+  --gris: #6F6E69;
+  --filet: #E6E4D9;
+  --vignette: #F2F0E5;
+  --lagon: #20B2AA;
+
+  /* Catégories (identiques à v1/index.json) */
+  --c-tv: #5E409D;
+  --c-play: #A02F6F;
+  --c-cine: #BC5215;
+  --c-news: #205EA6;
+  /* Couleur de la catégorie courante : posée par [data-cat] sur <html> ou un bloc. */
+  --cat: var(--encre);
+
+  /* États de disponibilité en Nouvelle-Calédonie (réservés à cet usage) */
+  --dispo: #536907;
+  --absent: #AF3029;
+  --verif: #8E6B01;
+
+  --serif: "EB Garamond", Garamond, Georgia, serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --t-display: clamp(2.25rem, 1.4rem + 4vw, 4.5rem);
+  --t-headline: 1.6rem;
+  --t-title: 1.125rem;
+  --t-body: 1.0625rem;
+  --t-meta: 0.9rem;
+  --t-label: 0.75rem;
+  --t-chiffres: 0.85rem;
+
+  --mesure: 980px;
+  --large: 1180px;
+  --gouttiere: max(16px, env(safe-area-inset-left, 0px));
+  --cible: 44px;
+  --douce: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Alias des anciens noms (sites) : à retirer une fois chaque site migré. */
+  --paper: var(--papier);
+  --ink: var(--encre);
+  --grey: var(--gris);
+  --faint: var(--filet);
+  --green: var(--dispo);
+  --red: var(--absent);
+  --ochre: var(--verif);
+  --blue: var(--c-news);
+  --purple: var(--c-tv);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --papier: #100F0F;
+    --encre: #E6E4D9;
+    --gris: #9F9D96;
+    --filet: #343331;
+    --vignette: #1C1B1A;
+    --c-tv: #8B7EC8;
+    --c-play: #CE5D97;
+    --c-cine: #DA702C;
+    --c-news: #4385BE;
+    --dispo: #879A39;
+    --absent: #E8705F;
+    --verif: #D0A215;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --papier: #100F0F;
+  --encre: #E6E4D9;
+  --gris: #9F9D96;
+  --filet: #343331;
+  --vignette: #1C1B1A;
+  --c-tv: #8B7EC8;
+  --c-play: #CE5D97;
+  --c-cine: #DA702C;
+  --c-news: #4385BE;
+  --dispo: #879A39;
+  --absent: #E8705F;
+  --verif: #D0A215;
+}
+
+[data-cat="tv"] { --cat: var(--c-tv); }
+[data-cat="play"] { --cat: var(--c-play); }
+[data-cat="cine"] { --cat: var(--c-cine); }
+[data-cat="news"] { --cat: var(--c-news); }
+
+/* ---------- Base ---------- */
+html { background: var(--papier); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font: 400 var(--t-body) / 1.4 var(--serif);
+  font-kerning: normal;
+}
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 1px dashed var(--encre); outline-offset: 2px; }
+::selection { background: var(--encre); color: var(--papier); }
+
+.z-mesure { max-width: var(--mesure); margin-inline: auto; padding-inline: var(--gouttiere); box-sizing: border-box; }
+.z-large { max-width: var(--large); margin-inline: auto; padding-inline: var(--gouttiere); box-sizing: border-box; }
+
+/* Label : surtitres, onglets, filtres, boutons, puces. */
+.z-label, .caps {
+  font-size: var(--t-label);
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+/* Chiffres comparables : compteurs, horaires, notes, renvois. */
+.z-chiffres, .num {
+  font-family: var(--mono);
+  font-size: var(--t-chiffres);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.z-meta { font-size: var(--t-meta); font-style: italic; color: var(--gris); }
+.z-display {
+  margin: 0;
+  font-size: var(--t-display);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* ---------- Bandeau commun (navigation entre les sites) ---------- */
+.z-bandeau {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--encre);
+  padding-block: 6px;
+}
+.z-logo { display: inline-flex; align-items: center; min-height: var(--cible); color: var(--encre); text-decoration: none; }
+.z-logo svg { height: 22px; width: auto; display: block; }
+.z-sites { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.z-sites a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  color: var(--gris);
+  text-decoration: none;
+  font-size: var(--t-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.z-sites a:hover { color: var(--encre); }
+.z-sites a[aria-current] { color: var(--encre); background: linear-gradient(var(--cat), var(--cat)) bottom / 100% 2px no-repeat; }
+
+/* ---------- Rubrique : trait, titre, compteur, lien, filet de 2 px ---------- */
+.z-rubrique { border-bottom: 2px solid var(--encre); padding: 18px 0 6px; }
+.z-rubrique-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.z-rubrique-titre {
+  margin: 0;
+  font-size: var(--t-headline);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.z-trait { display: inline-block; width: 18px; height: 3px; margin-right: 10px; vertical-align: middle; background: var(--cat); }
+.z-compteur { font-family: var(--mono); font-size: var(--t-chiffres); color: var(--gris); margin-left: 8px; letter-spacing: 0; text-transform: none; vertical-align: middle; }
+
+/* ---------- Bouton et lien d'action ---------- */
+.z-bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--cible);
+  padding: 10px 14px;
+  border: 1px solid var(--encre);
+  border-radius: 0;
+  background: transparent;
+  color: var(--encre);
+  font: 500 var(--t-label) / 1.2 var(--serif);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms linear, color 150ms linear;
+}
+.z-bouton:hover, .z-bouton:active { background: var(--encre); color: var(--papier); }
+.z-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  color: var(--encre);
+  font-size: var(--t-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  background: linear-gradient(var(--filet), var(--filet)) left calc(50% + 0.75em) / 100% 1px no-repeat;
+}
+.z-action:hover { background-image: linear-gradient(var(--encre), var(--encre)); }
+
+/* ---------- Onglets et filtres ---------- */
+.z-onglets { display: flex; gap: 0 18px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--filet); }
+.z-onglets::-webkit-scrollbar { display: none; }
+.z-onglet {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--cible);
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  padding: 0;
+  color: var(--gris);
+  font: 500 var(--t-label) / 1.2 var(--serif);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  cursor: pointer;
+}
+.z-onglet .z-chiffres, .z-onglet .num { font-size: 0.8rem; }
+.z-onglet:hover { color: var(--encre); }
+.z-onglet[aria-selected="true"], .z-onglet[aria-current="page"], .z-onglet.actif { color: var(--encre); border-bottom-color: var(--encre); }
+
+/* ---------- Puces NC : un libellé par état ---------- */
+.z-puce {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--t-label);
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.z-puce::before { content: ""; width: 6px; height: 6px; background: currentColor; flex: none; }
+.z-puce.dispo { color: var(--dispo); }
+.z-puce.absent { color: var(--absent); }
+.z-puce.verif { color: var(--verif); }
+
+/* ---------- Élément de liste ---------- */
+.z-el {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 0 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--filet);
+  color: var(--encre);
+  text-decoration: none;
+  min-width: 0;
+}
+.z-el:hover .z-titre { text-decoration: underline 1px; text-underline-offset: 3px; }
+.z-vignette { width: 52px; height: 52px; background: var(--vignette); overflow: hidden; }
+.z-vignette.affiche { height: 78px; }
+.z-vignette img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.z-titre { font-size: var(--t-title); font-weight: 500; line-height: 1.15; overflow-wrap: anywhere; }
+/* Déjà vu : gris note, jamais d'opacité (contraste conservé). */
+.z-el.deja .z-meta, .z-el.deja .z-label { color: var(--gris); }
+.z-separateur-vu {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--filet);
+  color: var(--gris);
+  font-size: var(--t-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Champ de recherche et sélecteur ---------- */
+.z-champ {
+  width: 100%;
+  min-height: var(--cible);
+  box-sizing: border-box;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--encre);
+  border-radius: 0;
+  background: transparent;
+  color: var(--encre);
+  font: 400 var(--t-body) / 1.4 var(--serif);
+}
+.z-champ::placeholder { color: var(--gris); font-style: italic; opacity: 1; }
+.z-champ:focus { outline: none; border-bottom-width: 2px; padding-bottom: 7px; }
+.z-selecteur {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: var(--cible);
+  padding: 0 16px 0 0;
+  border: 0;
+  border-bottom: 1px solid var(--encre);
+  border-radius: 0;
+  background: transparent;
+  color: var(--encre);
+  font: 500 var(--t-label) / 1.2 var(--serif);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Barre d'état fixe (sites) ---------- */
+.z-etat {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9;
+  background: var(--papier);
+  border-top: 2px solid var(--encre);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  font-size: var(--t-meta);
+}
+.z-etat .z-mesure, .z-etat .z-large { min-height: 32px; display: flex; align-items: center; gap: 4px 14px; flex-wrap: wrap; }
+
+/* ---------- Pied de page ---------- */
+.z-pied { color: var(--gris); font-size: var(--t-meta); padding-block: 14px 30px; display: grid; gap: 6px; }
+.z-pied p { margin: 0; }
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}

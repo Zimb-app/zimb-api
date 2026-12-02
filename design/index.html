@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr" data-cat="cine"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composants · zimb.</title>
+<meta name="theme-color" content="#FFFCF0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#100F0F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="logo-icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="zimb.css">
+<style>
+  .demo { padding-block: 8px 40px; }
+  .demo h2.z-label { margin: 28px 0 8px; color: var(--gris); }
+  .ligne { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+  .pastilles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .pastille { border-top: 1px solid var(--filet); padding-top: 6px; }
+  .pastille i { display: block; height: 28px; margin-bottom: 6px; }
+  .liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-top: 8px; }
+  @media (max-width: 640px) { .liste { grid-template-columns: 1fr; } }
+</style></head>
+<body>
+<header class="z-mesure">
+  <nav class="z-bandeau" aria-label="Sites zimb">
+    <a class="z-logo" href="https://zimb.app/" aria-label="zimb., accueil"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1500 5369 1520"><path fill="currentColor" d="M117 0V-201L638 -838V-845H134V-1118H1054V-897L571 -280V-273H1073V0Z M1223.08 0V-1118H1572.08V0ZM1397.08 -1249Q1323.08 -1249 1270.08 -1298.5Q1217.08 -1348 1217.08 -1417Q1217.08 -1487 1270.08 -1536.0Q1323.08 -1585 1397.08 -1585Q1472.08 -1585 1525.08 -1536.5Q1578.08 -1488 1578.08 -1417Q1578.08 -1347 1525.08 -1298.0Q1472.08 -1249 1397.08 -1249Z M1721.1599999999999 0V-1118H2042.1599999999999L2062.16 -828H2038.1599999999999Q2064.16 -937 2115.66 -1004.0Q2167.16 -1071 2235.66 -1102.0Q2304.16 -1133 2380.16 -1133Q2500.16 -1133 2573.66 -1056.0Q2647.16 -979 2687.16 -804H2648.16Q2675.16 -921 2733.16 -994.0Q2791.16 -1067 2869.16 -1100.0Q2947.16 -1133 3031.16 -1133Q3136.16 -1133 3216.66 -1087.5Q3297.16 -1042 3343.16 -957.5Q3389.16 -873 3389.16 -754V0H3041.16V-675Q3041.16 -760 2996.66 -804.0Q2952.16 -848 2883.16 -848Q2834.16 -848 2797.66 -826.0Q2761.16 -804 2742.16 -764.5Q2723.16 -725 2723.16 -671V0H2388.16V-680Q2388.16 -757 2345.16 -802.5Q2302.16 -848 2232.16 -848Q2184.16 -848 2147.66 -826.0Q2111.16 -804 2090.66 -763.5Q2070.16 -723 2070.16 -664V0Z M4209.24 16Q4124.24 16 4061.74 -12.5Q3999.24 -41 3958.24 -86.0Q3917.24 -131 3895.24 -181H3883.24V0H3538.24V-1490H3887.24V-926H3895.24Q3916.24 -977 3956.74 -1024.0Q3997.24 -1071 4059.74 -1101.5Q4122.24 -1132 4211.24 -1132Q4329.24 -1132 4430.74 -1070.5Q4532.24 -1009 4594.74 -881.5Q4657.24 -754 4657.24 -558Q4657.24 -368 4597.24 -240.5Q4537.24 -113 4435.24 -48.5Q4333.24 16 4209.24 16ZM4090.24 -256Q4157.24 -256 4203.74 -293.5Q4250.24 -331 4274.24 -399.5Q4298.24 -468 4298.24 -558Q4298.24 -649 4274.24 -716.5Q4250.24 -784 4204.24 -821.5Q4158.24 -859 4090.24 -859Q4023.24 -859 3976.24 -822.5Q3929.24 -786 3904.24 -718.5Q3879.24 -651 3879.24 -558Q3879.24 -467 3904.24 -399.0Q3929.24 -331 3976.74 -293.5Q4024.24 -256 4090.24 -256Z"/><path fill="#20B2AA" d="M5008.32 21Q4928.32 21 4873.82 -32.5Q4819.32 -86 4819.32 -165Q4819.32 -245 4873.82 -298.5Q4928.32 -352 5008.32 -352Q5088.32 -352 5142.82 -298.5Q5197.32 -245 5197.32 -165Q5197.32 -86 5142.82 -32.5Q5088.32 21 5008.32 21Z"/></svg></a>
+    <span class="z-sites"><a href="https://tv.zimb.app/">Streaming</a><a href="https://play.zimb.app/">Jeux</a><a href="https://cine.zimb.app/" aria-current="page">Ciné</a><a href="https://news.zimb.app/">Actus</a></span>
+  </nav>
+  <h1 class="z-display" style="margin-top:14px">Composants</h1>
+  <p class="z-meta">La référence visuelle de DESIGN.md, en clair et en sombre (suit le système).</p>
+</header>
+<main class="z-mesure demo">
+  <h2 class="z-label">Couleurs</h2>
+  <div class="pastilles">
+    <div class="pastille"><i style="background:var(--c-tv)"></i><span class="z-label" style="color:var(--c-tv)">Streaming</span></div>
+    <div class="pastille"><i style="background:var(--c-play)"></i><span class="z-label" style="color:var(--c-play)">Jeux</span></div>
+    <div class="pastille"><i style="background:var(--c-cine)"></i><span class="z-label" style="color:var(--c-cine)">Ciné</span></div>
+    <div class="pastille"><i style="background:var(--c-news)"></i><span class="z-label" style="color:var(--c-news)">Actus</span></div>
+    <div class="pastille"><i style="background:var(--encre)"></i><span class="z-label">Encre</span></div>
+    <div class="pastille"><i style="background:var(--gris)"></i><span class="z-label" style="color:var(--gris)">Gris note</span></div>
+    <div class="pastille"><i style="background:var(--filet)"></i><span class="z-label" style="color:var(--gris)">Filet</span></div>
+    <div class="pastille"><i style="background:var(--vignette);outline:1px solid var(--filet)"></i><span class="z-label" style="color:var(--gris)">Vignette</span></div>
+  </div>
+
+  <h2 class="z-label">États NC</h2>
+  <div class="ligne"><span class="z-puce dispo">Dispo NC</span><span class="z-puce absent">Absent NC</span><span class="z-puce verif">À vérifier</span></div>
+
+  <h2 class="z-label">Boutons et liens d'action</h2>
+  <div class="ligne"><button class="z-bouton" type="button">Marquer comme vu</button><a class="z-action" href="#">Tout voir →</a></div>
+
+  <h2 class="z-label">Onglets</h2>
+  <div class="z-onglets" role="tablist">
+    <button class="z-onglet" role="tab" aria-selected="true">Aujourd'hui <span class="z-chiffres">31</span></button>
+    <button class="z-onglet" role="tab" aria-selected="false">Demain <span class="z-chiffres">28</span></button>
+    <button class="z-onglet" role="tab" aria-selected="false">Ven 4 <span class="z-chiffres">26</span></button>
+    <button class="z-onglet" role="tab" aria-selected="false">Sam 5 <span class="z-chiffres">33</span></button>
+  </div>
+
+  <h2 class="z-label">Recherche et sélecteur</h2>
+  <div class="ligne" style="align-items:end"><input class="z-champ" type="search" placeholder="Un film, un jeu, une séance…" style="max-width:420px"><select class="z-selecteur"><option>Les deux salles</option><option>Cinécity</option><option>Origin</option></select></div>
+
+  <h2 class="z-label">Rubrique et éléments de liste</h2>
+  <section class="z-rubrique">
+    <div class="z-rubrique-tete"><h3 class="z-rubrique-titre"><span class="z-trait"></span>Ciné<span class="z-compteur">3 nouveaux</span></h3><a class="z-action" href="#">Tout voir</a></div>
+    <div class="liste">
+      <a class="z-el" href="#"><span class="z-vignette affiche"></span><span><span class="z-titre">Exemple de film</span><br><span class="z-meta">Film · 2 h 08 · Cinécity</span><br><span class="z-label" style="color:var(--gris)">Il y a 3 h · </span><span class="z-puce dispo">Dispo NC</span></span></a>
+      <a class="z-el" href="#"><span class="z-vignette affiche"></span><span><span class="z-titre">Autre exemple</span><br><span class="z-meta">Film · 1 h 36 · Origin</span><br><span class="z-label" style="color:var(--gris)">Il y a 6 h</span></span></a>
+      <p class="z-separateur-vu" style="grid-column:1/-1">Déjà vu cette semaine</p>
+      <a class="z-el deja" href="#"><span class="z-vignette affiche"></span><span><span class="z-titre">Vu mardi</span><br><span class="z-meta">Film · 1 h 52 · Cinécity</span></span></a>
+    </div>
+  </section>
+  <p class="z-meta" style="margin-top:10px">Contenus d'exemple, sans données réelles.</p>
+</main>
+</body></html>

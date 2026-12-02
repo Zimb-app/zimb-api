@@ -17,9 +17,10 @@
         "film",
         "serie"
       ],
-      "couleur": "#8B5CF6",
-      "couleur_encre": "#6D28D9",
-      "couleur_douce": "#EDE9FE",
+      "couleur": "#5E409D",
+      "couleur_encre": "#5E409D",
+      "couleur_sombre": "#8B7EC8",
+      "couleur_douce": "#F0EAEC",
       "icone": "live_tv",
       "frequence": "quotidienne",
       "facettes": [
@@ -101,9 +102,10 @@
       "types": [
         "jeu"
       ],
-      "couleur": "#10B981",
-      "couleur_encre": "#047857",
-      "couleur_douce": "#D1FAE5",
+      "couleur": "#A02F6F",
+      "couleur_encre": "#A02F6F",
+      "couleur_sombre": "#CE5D97",
+      "couleur_douce": "#FEE4E5",
       "icone": "sports_esports",
       "frequence": "quotidienne ; jeux offerts toutes les 6 heures",
       "facettes": [
@@ -191,9 +193,10 @@
       "types": [
         "film"
       ],
-      "couleur": "#F97316",
-      "couleur_encre": "#C2410C",
-      "couleur_douce": "#FFEDD5",
+      "couleur": "#BC5215",
+      "couleur_encre": "#BC5215",
+      "couleur_sombre": "#DA702C",
+      "couleur_douce": "#FFE7CE",
       "icone": "movie",
       "frequence": "toutes les 2 heures",
       "facettes": [
@@ -254,9 +257,10 @@
       "types": [
         "histoire"
       ],
-      "couleur": "#0EA5E9",
-      "couleur_encre": "#0369A1",
-      "couleur_douce": "#E0F2FE",
+      "couleur": "#205EA6",
+      "couleur_encre": "#205EA6",
+      "couleur_sombre": "#4385BE",
+      "couleur_douce": "#E1ECEB",
       "icone": "newspaper",
       "frequence": "toutes les 10 à 20 minutes",
       "facettes": [
@@ -317,26 +321,50 @@
     }
   },
   "couleurs": {
-    "fond": "#FAF7F1",
-    "surface": "#FFFFFF",
-    "piste": "#F1F6F9",
-    "encre": "#12313F",
-    "encre_douce": "#5B7280",
+    "fond": "#FFFCF0",
+    "surface": "#FFFCF0",
+    "piste": "#F2F0E5",
+    "encre": "#100F0F",
+    "encre_douce": "#6F6E69",
+    "filet": "#E6E4D9",
     "lagon": "#20B2AA",
     "dispo_nc": {
       "oui": [
-        "#0E7C76",
-        "#DDF3F1"
+        "#536907",
+        "#EDEECF"
       ],
       "non": [
-        "#B42318",
-        "#FDECEC"
+        "#AF3029",
+        "#FFE1D5"
       ],
       "inconnu": [
-        "#5B7280",
-        "#F1F6F9"
+        "#8E6B01",
+        "#FAEEC6"
       ]
-    }
+    },
+    "sombre": {
+      "fond": "#100F0F",
+      "surface": "#100F0F",
+      "piste": "#1C1B1A",
+      "encre": "#E6E4D9",
+      "encre_douce": "#9F9D96",
+      "filet": "#343331",
+      "dispo_nc": {
+        "oui": [
+          "#879A39",
+          "#1A1E0C"
+        ],
+        "non": [
+          "#E8705F",
+          "#261312"
+        ],
+        "inconnu": [
+          "#D0A215",
+          "#241E08"
+        ]
+      }
+    },
+    "design": "https://api.zimb.app/design/zimb.css"
   },
   "synchronisation": "https://github.com/Zimb/zimb-api#synchronisation"
 }

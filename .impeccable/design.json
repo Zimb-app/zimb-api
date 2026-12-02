@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T19:00:00Z",
+  "title": "Design System: Zimb",
+  "extensions": {
+    "colorMeta": {
+      "papier": { "role": "neutral", "displayName": "Papier", "tonalRamp": ["#100F0F", "#282726", "#403E3C", "#6F6E69", "#9F9D96", "#CECDC3", "#E6E4D9", "#FFFCF0"] },
+      "encre": { "role": "primary", "displayName": "Encre" },
+      "gris": { "role": "neutral", "displayName": "Gris note" },
+      "filet": { "role": "neutral", "displayName": "Filet" },
+      "lagon-logo": { "role": "neutral", "displayName": "Lagon (point du logo)" },
+      "streaming": { "role": "secondary", "displayName": "Violet programme", "tonalRamp": ["#261C39", "#3C2A62", "#4F3685", "#5E409D", "#735EB5", "#8B7EC8", "#A699D0", "#F0EAEC"] },
+      "jeux": { "role": "secondary", "displayName": "Magenta arcade", "tonalRamp": ["#39172B", "#641F46", "#87285E", "#A02F6F", "#B74583", "#CE5D97", "#E47DA8", "#FEE4E5"] },
+      "cine": { "role": "secondary", "displayName": "Orange projecteur", "tonalRamp": ["#40200D", "#71320D", "#9D4310", "#BC5215", "#CB6120", "#DA702C", "#EC8B49", "#FFE7CE"] },
+      "actus": { "role": "secondary", "displayName": "Bleu dépêche", "tonalRamp": ["#12253B", "#163B66", "#1A4F8C", "#205EA6", "#3171B2", "#4385BE", "#66A0C8", "#E1ECEB"] },
+      "dispo": { "role": "tertiary", "displayName": "Vert dispo" },
+      "absent": { "role": "tertiary", "displayName": "Rouge absent" },
+      "a-verifier": { "role": "tertiary", "displayName": "Ocre à vérifier" }
+    },
+    "typographyMeta": {
+      "logo": { "displayName": "Logo", "purpose": "Le mot-symbole « zimb. » seulement." },
+      "display": { "displayName": "Display", "purpose": "Nom de la page, une fois, en capitales." },
+      "headline": { "displayName": "Headline", "purpose": "Titre de rubrique en capitales." },
+      "title": { "displayName": "Title", "purpose": "Titre d'une œuvre dans une liste." },
+      "body": { "displayName": "Body", "purpose": "Texte courant et résumés." },
+      "meta": { "displayName": "Meta", "purpose": "Plateforme, cinéma, genre, date, en italique gris." },
+      "label": { "displayName": "Label", "purpose": "Surtitres, onglets, filtres, boutons, puces NC, en capitales espacées." },
+      "chiffres": { "displayName": "Chiffres", "purpose": "Compteurs, horaires, notes, renvois de sources." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "douce", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Ouverture d'un panneau ou d'un accordéon, 220 ms." },
+      { "name": "fondu", "value": "opacity 150ms linear", "purpose": "Arrivée d'une image chargée ; aucune animation si l'utilisateur réduit les animations." }
+    ],
+    "breakpoints": [
+      { "name": "telephone", "value": "640px" },
+      { "name": "mesure", "value": "980px" },
+      { "name": "large", "value": "1180px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton",
+      "kind": "button",
+      "refersTo": "bouton",
+      "description": "Cadre d'encre en capitales, qui s'inverse au survol ou à l'appui.",
+      "html": "<button class=\"ds-bouton\">Marquer comme vu</button>",
+      "css": ".ds-bouton { font: 500 0.75rem/1.2 'EB Garamond', Georgia, serif; text-transform: uppercase; letter-spacing: 0.08em; color: #100F0F; background: transparent; border: 1px solid #100F0F; border-radius: 0; min-height: 44px; padding: 10px 14px; cursor: pointer; transition: background 150ms, color 150ms; } .ds-bouton:hover, .ds-bouton:active { background: #100F0F; color: #FFFCF0; } .ds-bouton:focus-visible { outline: 1px dashed #100F0F; outline-offset: 2px; }"
+    },
+    {
+      "name": "Onglets",
+      "kind": "nav",
+      "refersTo": "onglet",
+      "description": "Onglets en capitales ; l'actif est en encre, souligné de 2 px.",
+      "html": "<nav class=\"ds-onglets\"><a class=\"ds-actif\" href=\"#\">Nouveautés <span>12</span></a><a href=\"#\">Netflix <span>48</span></a><a href=\"#\">Prime Video <span>31</span></a></nav>",
+      "css": ".ds-onglets { display: flex; gap: 18px; border-bottom: 1px solid #E6E4D9; font: 500 0.75rem/1.2 'EB Garamond', Georgia, serif; text-transform: uppercase; letter-spacing: 0.08em; } .ds-onglets a { color: #6F6E69; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; border-bottom: 2px solid transparent; margin-bottom: -1px; } .ds-onglets a span { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0; } .ds-onglets a.ds-actif { color: #100F0F; border-bottom-color: #100F0F; } .ds-onglets a:focus-visible { outline: 1px dashed #100F0F; outline-offset: 2px; }"
+    },
+    {
+      "name": "Puces NC",
+      "kind": "chip",
+      "refersTo": "puce-dispo",
+      "description": "Un libellé par état de disponibilité, en couleur d'état, sans fond.",
+      "html": "<span class=\"ds-puce ds-dispo\">Dispo NC</span> <span class=\"ds-puce ds-absent\">Absent NC</span> <span class=\"ds-puce ds-verif\">À vérifier</span>",
+      "css": ".ds-puce { font: 500 0.75rem/1.2 'EB Garamond', Georgia, serif; text-transform: uppercase; letter-spacing: 0.08em; margin-right: 12px; } .ds-puce::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 5px; vertical-align: 1px; background: currentColor; } .ds-dispo { color: #536907; } .ds-absent { color: #AF3029; } .ds-verif { color: #8E6B01; }"
+    },
+    {
+      "name": "Élément de liste",
+      "kind": "card",
+      "refersTo": "vignette",
+      "description": "Vignette carrée, titre, méta en italique, ligne de puces ; filet clair au-dessus.",
+      "html": "<a class=\"ds-el\" href=\"#\"><span class=\"ds-vig\"></span><span><span class=\"ds-t\">Les Sept Jours de Thio</span><span class=\"ds-s\">Série · Canal+ · saison 2</span><span class=\"ds-q\">Dispo NC</span></span></a>",
+      "css": ".ds-el { display: grid; grid-template-columns: 52px 1fr; gap: 0 12px; padding: 10px 0; border-top: 1px solid #E6E4D9; color: #100F0F; text-decoration: none; font-family: 'EB Garamond', Georgia, serif; } .ds-vig { width: 52px; height: 78px; background: #F2F0E5; } .ds-t { display: block; font-size: 1.125rem; font-weight: 500; line-height: 1.15; } .ds-s { display: block; font-size: 0.9rem; font-style: italic; color: #6F6E69; margin-top: 2px; } .ds-q { display: block; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: #536907; margin-top: 4px; } .ds-el:hover .ds-t { text-decoration: underline 1px; text-underline-offset: 3px; } .ds-el:focus-visible { outline: 1px dashed #100F0F; outline-offset: 2px; }"
+    },
+    {
+      "name": "Rubrique",
+      "kind": "custom",
+      "description": "Trait de catégorie, titre en capitales, compteur mono, lien d'action ; filet d'encre de 2 px en bas.",
+      "html": "<section class=\"ds-rub\"><header><h2><i></i>Ciné <span>4 nouveaux</span></h2><a href=\"#\">Tout voir</a></header><p>…</p></section>",
+      "css": ".ds-rub { border-bottom: 2px solid #100F0F; padding: 18px 0 6px; font-family: 'EB Garamond', Georgia, serif; color: #100F0F; } .ds-rub header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .ds-rub h2 { margin: 0; font-size: 1.6rem; font-weight: 400; line-height: 1.05; text-transform: uppercase; letter-spacing: -0.01em; } .ds-rub h2 i { display: inline-block; width: 18px; height: 3px; margin-right: 10px; vertical-align: middle; background: #BC5215; } .ds-rub h2 span { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; color: #6F6E69; margin-left: 8px; letter-spacing: 0; } .ds-rub a { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: #100F0F; text-decoration: none; border-bottom: 1px solid #E6E4D9; } .ds-rub a:hover { border-bottom-color: #100F0F; }"
+    },
+    {
+      "name": "Recherche",
+      "kind": "input",
+      "description": "Champ souligné d'encre, sans fond ; le filet passe à 2 px au focus.",
+      "html": "<input class=\"ds-champ\" type=\"search\" placeholder=\"Un film, un jeu, une séance…\">",
+      "css": ".ds-champ { width: 100%; font: 400 1.0625rem/1.4 'EB Garamond', Georgia, serif; color: #100F0F; background: transparent; border: 0; border-bottom: 1px solid #100F0F; border-radius: 0; padding: 8px 0; min-height: 44px; } .ds-champ::placeholder { color: #6F6E69; font-style: italic; } .ds-champ:focus { outline: none; border-bottom-width: 2px; padding-bottom: 7px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le programme de la semaine",
+    "overview": "Zimb se lit comme le programme qu'on parcourt chaque matin : une page de papier, des rubriques en capitales, des filets d'encre qui ferment chaque rubrique, des chiffres alignés, et rien d'autre que ce qui est arrivé. Une identité commune, personnalisée par type de contenu : chaque catégorie ajoute sa couleur et un seul geste qui lui est propre.",
+    "keyCharacteristics": [
+      "Papier Flexoki et encre presque noire, mode sombre qui inverse les deux, en suivant le système.",
+      "EB Garamond, hébergée par zimb, pour tout le texte ; mono pour les chiffres seulement.",
+      "Rubriques en capitales espacées, fermées par un filet d'encre de 2 px.",
+      "Angles droits partout ; aucune ombre ; la profondeur vient des filets.",
+      "Une couleur par catégorie, en petite surface : un trait, un surtitre, un chiffre.",
+      "Le logo « zimb. » minuscule, à point lagon, est le seul élément en Inter."
+    ],
+    "rules": [
+      { "name": "La règle de la couleur qui signifie", "body": "Une couleur vive dit une catégorie ou un état NC ; elle ne décore jamais.", "section": "colors" },
+      { "name": "La règle du vert réservé", "body": "Le vert, le rouge et l'ocre ne servent qu'aux états NC. Aucune catégorie ne les porte.", "section": "colors" },
+      { "name": "La règle de l'opacité interdite", "body": "On n'éclaircit jamais un texte par opacité : on passe au gris note, qui garde son contraste.", "section": "colors" },
+      { "name": "La règle de la casse unique", "body": "Onglets, filtres et boutons sont en capitales espacées sur tous les sites et à toutes les tailles d'écran.", "section": "typography" },
+      { "name": "La règle des chiffres en mono", "body": "Tout nombre qu'on compare est en mono tabulaire ; un nombre dans une phrase reste en serif.", "section": "typography" },
+      { "name": "La règle du plancher", "body": "Au téléphone, aucun texte sous 12 px, et le corps de texte jamais sous 16 px.", "section": "typography" },
+      { "name": "La règle du papier plat", "body": "Si quelque chose doit se détacher, on trace un filet ; on ne le soulève pas.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do commencer chaque page et l'accueil de l'application par ce qui est nouveau depuis la dernière visite, dans le premier écran du téléphone.",
+      "Do fermer chaque rubrique par un filet d'encre de 2 px et ouvrir son titre par le trait de catégorie de 18 × 3 px.",
+      "Do lire les couleurs de catégorie, claires et sombres, dans v1/index.json, et nulle part en dur.",
+      "Do garder 44 × 44 px au moins pour tout élément tactile au téléphone (48 dp dans l'application), renvois de sources compris.",
+      "Do suivre le mode sombre du système sur tous les sites, fiches et habillages.",
+      "Do citer la source de chaque donnée (TMDB, IGDB, presse) au pied de chaque catalogue et fiche."
+    ],
+    "donts": [
+      "Don't arrondir un angle, sauf l'icône d'un jeu.",
+      "Don't poser une ombre, un flou, un dégradé ou un fond coloré pleine largeur.",
+      "Don't utiliser Inter, une police d'interface ou Google Fonts ailleurs que pour le logo.",
+      "Don't éclaircir un texte par opacité ; passer au gris note.",
+      "Don't donner à une catégorie le vert, le rouge ou l'ocre des états NC.",
+      "Don't reprendre le geste d'une catégorie (affiche teintée, grille horaire, une, grille d'icônes) dans une autre.",
+      "Don't laisser une barre collante, des filtres ou un en-tête occuper plus du quart de l'écran du téléphone."
+    ]
+  }
+}
